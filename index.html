@@ -63,6 +63,14 @@ main{padding:16px;max-width:720px;margin:0 auto}
 .hero.compact h1{font-size:19px}
 .hero.compact p{margin-bottom:0}
 
+/* Banner Backup */
+.backup-banner{
+  background:rgba(255, 176, 32, 0.1); border:1px solid var(--warn);
+  border-radius:12px; padding:12px; margin-bottom:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.backup-banner .txt{font-size:13px; color:var(--warn); font-weight:600; line-height:1.3;}
+
 .btn{
   border:1px solid var(--line);background:var(--card2);color:var(--txt);
   padding:11px 16px;border-radius:12px;font-size:14px;font-weight:650;cursor:pointer;
@@ -156,9 +164,23 @@ textarea.inp{font-family:inherit;resize:vertical;min-height:40px}
 .tpl-row .del{background:transparent;border:1px solid #3a2630;color:var(--danger);
   border-radius:8px;cursor:pointer;font-size:15px}
 
-.hist .exname{font-size:14.5px}
-.hist .right{text-align:right}
-.hist .right .mono{font-size:15px;font-weight:750;color:var(--acc)}
+/* Historial Expandible */
+details.hist {
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  margin-bottom:10px; overflow:hidden;
+}
+details.hist summary {
+  padding:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;
+}
+details.hist summary::-webkit-details-marker { display:none; }
+details.hist .details-content { padding:0 14px 14px; border-top:1px solid var(--line); background:#11161e; }
+details.hist .ex-item { margin-top:10px; border-bottom:1px dashed var(--line); padding-bottom:10px; }
+details.hist .ex-item:last-child { border:none; padding-bottom:0; }
+details.hist .ex-title { font-weight:700; font-size:14px; margin-bottom:4px; color:var(--acc2); }
+details.hist .ex-sets { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+details.hist .ex-note { font-size:12.5px; color:var(--warn); font-style:italic; margin-top:4px; }
+details.hist .right{text-align:right}
+details.hist .right .mono{font-size:15px;font-weight:750;color:var(--acc)}
 
 .imc-box{display:flex;align-items:center;gap:16px;background:#0f141c;border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
 .imc-num{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
@@ -167,79 +189,30 @@ textarea.inp{font-family:inherit;resize:vertical;min-height:40px}
 .imc-tag.warn{background:rgba(255,176,32,.12);color:var(--warn)}
 .imc-tag.danger{background:rgba(255,93,93,.12);color:var(--danger)}
 
-/* ---------------------------------------------------
-   VISTA DE ENFOQUE (TRANSLÚCIDA Y DINÁMICA)
---------------------------------------------------- */
-.focus-modal{
-  position:fixed; inset:0; z-index:200; 
-  background:rgba(13,17,23,.6);
-  display:none; align-items:center; justify-content:center;
-  backdrop-filter:blur(10px);
-}
+.focus-modal{position:fixed; inset:0; z-index:200; background:rgba(13,17,23,.6); display:none; align-items:center; justify-content:center; backdrop-filter:blur(10px);}
 .focus-modal.open{ display:flex; }
-.focus-sheet{
-  width:90%; max-width:400px;
-  background:rgba(22,28,38,.9);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:24px;
-  padding:24px 20px;
-  animation:zoomIn .25s cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-  backdrop-filter:blur(20px);
-  transition: height 0.3s ease;
-}
+.focus-sheet{width:90%; max-width:400px; background:rgba(22,28,38,.9); border:1px solid rgba(255,255,255,.1); border-radius:24px; padding:24px 20px; animation:zoomIn .25s cubic-bezier(0.175, 0.885, 0.32, 1.1); box-shadow: 0 20px 50px rgba(0,0,0,0.9); backdrop-filter:blur(20px); transition: height 0.3s ease;}
 @keyframes zoomIn { from{ transform:scale(.9); opacity:0; } to{ transform:scale(1); opacity:1; } }
-
 .focus-header{ text-align:center; margin-bottom:16px; }
 .focus-title{ font-size:22px; font-weight:800; letter-spacing:-.02em; margin-bottom:4px; line-height:1.1;}
 .focus-sub{ color:var(--muted); font-size:13px; font-weight:600;}
 .focus-meta{ font-size:12px; color:var(--acc2); font-weight:700; margin-top:6px; display:flex; justify-content:center; gap:8px;}
 .focus-meta span{ background:rgba(77,214,240,.1); padding:3px 8px; border-radius:6px; border:1px solid rgba(77,214,240,.2);}
-
-/* Reloj de Descanso (Gigante y Centrado) */
-.focus-timer-container{
-  position:relative; width:220px; height:220px; margin:20px auto 32px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  transition: all 0.3s ease;
-}
-.focus-timer-text{
-  font-size:56px; font-weight:800; font-variant-numeric:tabular-nums;
-  color:var(--acc2); text-shadow:0 0 20px rgba(77,214,240,.4); z-index:10;
-  transition: color 0.3s, font-size 0.3s;
-}
-.focus-timer-label{
-  font-size:14px; text-transform:uppercase; font-weight:800;
-  letter-spacing:.1em; color:var(--acc2); z-index:10; margin-top:6px;
-}
+.focus-timer-container{position:relative; width:220px; height:220px; margin:20px auto 32px; display:flex; flex-direction:column; align-items:center; justify-content:center; transition: all 0.3s ease;}
+.focus-timer-text{font-size:56px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--acc2); text-shadow:0 0 20px rgba(77,214,240,.4); z-index:10; transition: color 0.3s, font-size 0.3s;}
+.focus-timer-label{font-size:14px; text-transform:uppercase; font-weight:800; letter-spacing:.1em; color:var(--acc2); z-index:10; margin-top:6px;}
 .focus-circle{ position:absolute; top:0; left:0; width:100%; height:100%; transform:rotate(-90deg);}
 .focus-circle circle{ fill:none; stroke-width:8; stroke-linecap:round; }
 .focus-circle .bg{ stroke:rgba(77,214,240,.1); }
 .focus-circle .fg{ stroke:var(--acc2); transition:stroke-dashoffset .2s linear;}
-
-/* Icono central cuando no está descansando */
 .focus-icon{ font-size:72px; margin-bottom:16px; text-align:center; }
-
-/* Controles de Peso y Reps (Gigantes) */
 .focus-controls{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:24px;}
-.focus-control-box{
-  background:rgba(17,22,30,.8); border:1px solid var(--line); border-radius:16px;
-  padding:16px 10px; display:flex; align-items:center; justify-content:space-between;
-}
-.focus-btn-step{
-  width:44px; height:44px; border-radius:50%; background:rgba(29,37,49,.9);
-  border:none; color:var(--txt); font-size:24px; font-weight:800;
-  cursor:pointer; display:flex; align-items:center; justify-content:center;
-}
+.focus-control-box{background:rgba(17,22,30,.8); border:1px solid var(--line); border-radius:16px; padding:16px 10px; display:flex; align-items:center; justify-content:space-between;}
+.focus-btn-step{width:44px; height:44px; border-radius:50%; background:rgba(29,37,49,.9); border:none; color:var(--txt); font-size:24px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center;}
 .focus-btn-step:active{ background:var(--acc); color:#000; }
 .focus-val{ font-size:36px; font-weight:800; text-align:center; flex:1; font-variant-numeric:tabular-nums; margin-bottom:-4px;}
 .focus-val-lbl{ font-size:12px; color:var(--muted); text-align:center; text-transform:uppercase; font-weight:700;}
-
-.focus-btn-check{
-  width:100%; padding:20px; border-radius:16px; background:var(--acc);
-  color:#000; font-size:17px; font-weight:800; border:none; cursor:pointer;
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  transition: background 0.3s;
-}
+.focus-btn-check{width:100%; padding:20px; border-radius:16px; background:var(--acc); color:#000; font-size:17px; font-weight:800; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition: background 0.3s;}
 .focus-btn-check:active{ transform:scale(.98); }
 .focus-btn-check.close-btn{ background:rgba(29,37,49,.9); color:var(--txt); border:1px solid var(--line); }
 </style>
@@ -248,7 +221,7 @@ textarea.inp{font-family:inherit;resize:vertical;min-height:40px}
 
 <header class="topbar">
  <button id="installBtn" style="display:none; background:var(--acc2); color:#000; border:none; padding:6px 10px; border-radius:8px; font-weight:bold; font-size:12px; margin-right:10px;">Instalar App</button>
-  <div class="brand">GYM<b>LOG</b> <span>v2.6</span></div>
+  <div class="brand">GYM<b>LOG</b> <span>v3.0</span></div>
   <nav>
     <button data-nav="home">Inicio</button>
     <button data-nav="profile">Perfil</button>
@@ -283,6 +256,8 @@ const fmtDate = ts => new Date(ts).toLocaleDateString("es-AR", { weekday:"short"
 const fmtTime = ts => new Date(ts).toLocaleTimeString("es-AR", { hour:"2-digit", minute:"2-digit" });
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
+const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+
 function calcIMC(weightKg, heightCm){
   const w = parseFloat(weightKg), h = parseFloat(heightCm);
   if (!w || !h || w < 20 || w > 400 || h < 100 || h > 250) return null;
@@ -299,8 +274,9 @@ function imcInfo(v){
   return { label:"Obesidad III", cls:"danger" };
 }
 
+// Agregamos la propiedad "day" (1=Lunes, ..., 0=Domingo). null = cualquier día.
 const DEFAULT_TEMPLATES = [
-  { id:"fullbody", name:"Full Body", warmup:"5 min bici fija o elíptica. Movilidad articular general (hombros, caderas, rodillas). 2x15 sentadillas al aire.", cooldown:"Estiramientos suaves de isquios, cuádriceps y pectorales. 5 minutos de respiración diafragmática.", exercises:[
+  { id:"fullbody", name:"Full Body", day:"1", warmup:"5 min bici fija o elíptica. Movilidad articular general (hombros, caderas, rodillas). 2x15 sentadillas al aire.", cooldown:"Estiramientos suaves de isquios, cuádriceps y pectorales. 5 minutos de respiración diafragmática.", exercises:[
     { name:"Sentadilla",            sets:"4", reps:"8-10",  rest:120, tempo:"3-1-2", rir:"2", type:"reps" },
     { name:"Press banca",           sets:"4", reps:"8-10",  rest:120, tempo:"2-0-2", rir:"2", type:"reps" },
     { name:"Remo con barra",        sets:"3", reps:"10-12", rest:90,  tempo:"2-0-1", rir:"1-2", type:"reps" },
@@ -308,7 +284,7 @@ const DEFAULT_TEMPLATES = [
     { name:"Curl bíceps",           sets:"3", reps:"12",    rest:60,  tempo:"2-0-1", rir:"1", type:"reps" },
     { name:"Plancha",               sets:"3", reps:"40s",   rest:60,  tempo:"-",     rir:"-", type:"time" }
   ]},
-  { id:"push", name:"Push · Empuje", warmup:"Band pull-aparts 2x15. Rotaciones de hombro. Series de aproximación con poco peso.", cooldown:"Estiramiento de pecho en pared y tríceps.", exercises:[
+  { id:"push", name:"Push · Empuje", day:"3", warmup:"Band pull-aparts 2x15. Rotaciones de hombro. Series de aproximación con poco peso.", cooldown:"Estiramiento de pecho en pared y tríceps.", exercises:[
     { name:"Press banca",           sets:"4", reps:"6-8",   rest:150, tempo:"3-1-1", rir:"1-2", type:"reps" },
     { name:"Press inclinado manc.", sets:"3", reps:"10-12", rest:90,  tempo:"2-0-2", rir:"2", type:"reps" },
     { name:"Aperturas",             sets:"3", reps:"12-15", rest:60,  tempo:"2-0-2", rir:"1", type:"reps" },
@@ -316,7 +292,7 @@ const DEFAULT_TEMPLATES = [
     { name:"Elevaciones laterales", sets:"3", reps:"15",    rest:60,  tempo:"2-0-1", rir:"1", type:"reps" },
     { name:"Fondos en paralelas",   sets:"3", reps:"10-12", rest:90,  tempo:"2-0-2", rir:"1-2", type:"reps" }
   ]},
-  { id:"pull", name:"Pull · Tirón", warmup:"Colgado pasivo 2x20s. Remo con banda 2x15.", cooldown:"Estiramiento de dorsales y bíceps.", exercises:[
+  { id:"pull", name:"Pull · Tirón", day:"5", warmup:"Colgado pasivo 2x20s. Remo con banda 2x15.", cooldown:"Estiramiento de dorsales y bíceps.", exercises:[
     { name:"Dominadas",             sets:"4", reps:"6-10",  rest:150, tempo:"2-0-1", rir:"1", type:"reps" },
     { name:"Remo con barra",        sets:"4", reps:"8-10",  rest:120, tempo:"2-0-1", rir:"2", type:"reps" },
     { name:"Jalón al pecho",        sets:"3", reps:"10-12", rest:90,  tempo:"2-0-2", rir:"2", type:"reps" },
@@ -324,7 +300,7 @@ const DEFAULT_TEMPLATES = [
     { name:"Curl bíceps barra",     sets:"3", reps:"10-12", rest:60,  tempo:"2-0-2", rir:"1", type:"reps" },
     { name:"Elevación de rodillas colgado", sets:"3", reps:"10", rest:60, tempo:"2-0-1", rir:"1", type:"reps" }
   ]},
-  { id:"legs", name:"Pierna", warmup:"10 min bici. Movilidad de cadera y tobillo. 2x15 puentes de glúteo.", cooldown:"Estiramiento de cuádriceps, isquios y gemelos.", exercises:[
+  { id:"legs", name:"Pierna", day:null, warmup:"10 min bici. Movilidad de cadera y tobillo. 2x15 puentes de glúteo.", cooldown:"Estiramiento de cuádriceps, isquios y gemelos.", exercises:[
     { name:"Sentadilla",            sets:"4", reps:"6-8",   rest:150, tempo:"3-1-2", rir:"1-2", type:"reps" },
     { name:"Peso muerto rumano",    sets:"3", reps:"8-10",  rest:120, tempo:"3-1-2", rir:"2", type:"reps" },
     { name:"Prensa",                sets:"3", reps:"10-12", rest:90,  tempo:"2-0-2", rir:"1", type:"reps" },
@@ -342,7 +318,8 @@ const state = {
   session:   DB.get("ft_session", null),
   timer:     DB.get("ft_timer", { running:false, elapsed:0, startedAt:null }),
   rest:      { endsAt: null, total: 0 },
-  focus:     { exIdx: null, setIdx: null, resting: false }
+  focus:     { exIdx: null, setIdx: null, resting: false },
+  showBackupWarning: false
 };
 
 const persist = {
@@ -419,7 +396,20 @@ function render(){
 
 function renderHome(){
   const enCurso = state.session;
+  const today = new Date().getDay().toString(); // 0=Domingo
+  const todayName = DAYS[new Date().getDay()];
+  
+  // Verificamos si toca backup (cada 10 sesiones)
+  const needsBackup = state.history.length > 0 && state.history.length % 10 === 0;
+
   return `
+    ${needsBackup ? `
+    <div class="backup-banner">
+      <div class="txt">⚠️ Llevás ${state.history.length} sesiones. ¡Es buen momento para exportar tu respaldo!</div>
+      <button class="btn sm acc" data-act="exportData" style="white-space:nowrap;">Exportar</button>
+    </div>
+    ` : ""}
+
     <div class="hero">
       <h1>${enCurso ? "Tenés una sesión en curso" : "Registrá tu entrenamiento"}</h1>
       <p>${enCurso
@@ -431,19 +421,25 @@ function renderHome(){
     </div>
 
     <div class="section-title">Plantillas</div>
-    ${state.templates.map(t => `
-      <div class="card">
+    ${state.templates.map(t => {
+      const isToday = t.day === today;
+      return `
+      <div class="card" style="${isToday ? 'border-color:var(--acc); box-shadow:0 0 15px rgba(139,241,74,0.1);' : ''}">
         <div class="row between">
           <div>
-            <div class="exname">${esc(t.name)}</div>
-            <div class="lbl">${t.exercises.length} ejercicios</div>
+            <div class="exname">
+              ${esc(t.name)} 
+              ${isToday ? `<span style="font-size:10px; background:var(--acc); color:#000; padding:2px 6px; border-radius:4px; vertical-align:middle; margin-left:4px;">HOY</span>` : ""}
+            </div>
+            <div class="lbl">${t.day !== null ? DAYS[t.day] : "Cualquier día"} · ${t.exercises.length} ejercicios</div>
           </div>
           <div class="row gap6">
             <button class="btn ghost sm" data-act="editTemplate" data-id="${t.id}">Editar</button>
-            <button class="btn acc sm" data-act="quickStart" data-id="${t.id}">Empezar</button>
+            <button class="btn ${isToday ? 'acc' : 'ghost'}" data-act="quickStart" data-id="${t.id}">Empezar</button>
           </div>
         </div>
-      </div>`).join("")}
+      </div>`
+    }).join("")}
     <button class="btn ghost big mt8" data-act="newTemplate">+ Crear plantilla</button>
 
     <div class="section-title">Respaldo</div>
@@ -621,8 +617,8 @@ function renderHistory(){
 
   return `<div class="section-title">Historial</div>` +
     state.history.slice().reverse().map(h => `
-      <div class="card hist">
-        <div class="row between">
+      <details class="hist">
+        <summary>
           <div>
             <div class="exname">${esc(h.templateName)}</div>
             <div class="lbl">${fmtDate(h.date)} · ${fmtTime(h.date)}</div>
@@ -631,10 +627,34 @@ function renderHistory(){
             <div class="mono">${fmtClock(h.durationMs)}</div>
             <div class="lbl">${h.doneSets}/${h.totalSets} series</div>
           </div>
+        </summary>
+        <div class="details-content">
+          <div class="lbl mt8">Volumen total: ${h.volume.toLocaleString("es-AR")} kg</div>
+          ${h.warmup ? `<div class="ex-note mt8" style="color:var(--warn)">🔥 Calentamiento: ${esc(h.warmup)}</div>` : ""}
+          
+          <div class="mt12">
+            ${h.exercises.map(ex => {
+              const done = ex.sets.filter(s => s.done);
+              if (done.length === 0) return "";
+              const isTime = ex.type === "time";
+              return `
+                <div class="ex-item">
+                  <div class="ex-title">${esc(ex.name)}</div>
+                  <div class="ex-sets">
+                    ${done.map((s, idx) => {
+                      if (isTime) return `S${idx+1}: ${s.reps || "?"}s`;
+                      return `S${idx+1}: ${s.weight || "0"}kg x ${s.reps || "?"}`;
+                    }).join(" | ")}
+                  </div>
+                  ${ex.notes ? `<div class="ex-note">📝 ${esc(ex.notes)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${h.cooldown ? `<div class="ex-note mt8" style="color:var(--acc2)">🧘 Vuelta a la calma: ${esc(h.cooldown)}</div>` : ""}
         </div>
-        <div class="lbl mt8">Volumen total: ${h.volume.toLocaleString("es-AR")} kg</div>
-      </div>`).join("") +
-    `<div class="card" style="border-color:var(--acc)">
+      </details>`).join("") +
+    `<div class="card" style="border-color:var(--acc); margin-top:20px;">
       <div class="exname" style="color:var(--acc)">Exportar para Asistente IA</div>
       <div class="lbl mt8" style="line-height:1.4">
         Genera un resumen de tu progreso en texto. Ideal para pegar en DeepSeek o ChatGPT y pedir ajustes de rutina.
@@ -703,13 +723,12 @@ function tick(){
       renderRestDock();
       if (state.focus.resting) {
         state.focus.resting = false;
-        renderFocusContent(); // Al terminar la pausa, mostramos los controles
+        renderFocusContent();
       }
     } else {
       if (num) num.textContent = fmtSecs(Math.ceil(left / 1000));
       if (bar) bar.style.width = (state.rest.total ? left / state.rest.total * 100 : 0) + "%";
       
-      // Actualizar números del reloj en el modal si está resting
       if (state.focus.resting) {
         const clock = $("#focusClock");
         if (clock) clock.textContent = fmtSecs(Math.ceil(left / 1000));
@@ -724,13 +743,8 @@ function tick(){
 }
 setInterval(tick, 200);
 
-/* ============================================================
-   VISTA DE ENFOQUE (FOCUS MODE DINÁMICO)
-   ============================================================ */
 function openFocus(exIdx, setIdx) {
-  if (!state.focus.resting) {
-    restStop();
-  }
+  if (!state.focus.resting) { restStop(); }
   state.focus = { exIdx, setIdx, resting: false };
   renderFocusContent();
   $("#focusModal").classList.add("open");
@@ -750,7 +764,6 @@ function renderFocusContent() {
   let bodyHtml = "";
 
   if (isResting) {
-    // ESTADO: PAUSA / DESCANSO
     bodyHtml = `
       <div class="focus-timer-container">
         <svg class="focus-circle" viewBox="0 0 100 100">
@@ -762,7 +775,6 @@ function renderFocusContent() {
       </div>
     `;
   } else {
-    // ESTADO: LISTO PARA LA SERIE
     if (isTime) {
       bodyHtml = `
         <div class="focus-icon">⏱️</div>
@@ -864,9 +876,6 @@ function focusStep(field, amount) {
   if (field === "reps") $("#focusReps").textContent = st[field];
 }
 
-/* ============================================================
-   MODALES GENERALES
-   ============================================================ */
 function openModal(html){
   const m = $("#modal");
   m.innerHTML = `<div class="sheet">${html}</div>`;
@@ -928,13 +937,23 @@ function modalExercise(exIdx){
 function modalTemplate(tplId){
   const isNew = !tplId;
   const tpl = isNew
-    ? { id: uid(), name:"", warmup:"", cooldown:"", exercises:[] }
+    ? { id: uid(), name:"", day:"", warmup:"", cooldown:"", exercises:[] }
     : JSON.parse(JSON.stringify(state.templates.find(t => t.id === tplId)));
 
   openModal(`
     <h2>${isNew ? "Nueva plantilla" : "Editar plantilla"}</h2>
-    <div class="field"><label>Nombre</label><input id="tName" value="${esc(tpl.name)}" placeholder="Ej: Torso A"></div>
     
+    <div class="row gap8">
+      <div class="field" style="flex:2"><label>Nombre</label><input id="tName" value="${esc(tpl.name)}" placeholder="Ej: Torso A"></div>
+      <div class="field" style="flex:1">
+        <label>Día</label>
+        <select id="tDay">
+          <option value="">Cualquiera</option>
+          ${DAYS.map((d,i) => `<option value="${i}" ${tpl.day == i ? "selected" : ""}>${d}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+
     <div class="field">
       <label>🔥 Calentamiento (Notas)</label>
       <textarea id="tWarmup" class="inp" rows="2" placeholder="Ej: 5 min bici, movilidad...">${esc(tpl.warmup || "")}</textarea>
@@ -1273,6 +1292,7 @@ document.addEventListener("click", e => {
   if (act === "tplDelRow"){ const row = btn.closest(".tpl-row"); if (row) row.remove(); return; }
   if (act === "saveTemplate"){
     const name = $("#tName").value.trim();
+    const day = $("#tDay").value;
     if (!name){ alert("Poné un nombre a la plantilla."); return; }
     
     const warmup = $("#tWarmup").value.trim();
@@ -1290,10 +1310,10 @@ document.addEventListener("click", e => {
     
     const id = btn.dataset.id;
     if (btn.dataset.new === "1"){ 
-      state.templates.push({ id, name, warmup, cooldown, exercises }); 
+      state.templates.push({ id, name, day, warmup, cooldown, exercises }); 
     } else { 
       const t = state.templates.find(x => x.id === id); 
-      t.name = name; t.warmup = warmup; t.cooldown = cooldown; t.exercises = exercises; 
+      t.name = name; t.day = day; t.warmup = warmup; t.cooldown = cooldown; t.exercises = exercises; 
     }
     persist.templates(); closeModal(); render(); return;
   }
