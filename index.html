@@ -63,7 +63,6 @@ main{padding:16px;max-width:720px;margin:0 auto}
 .hero.compact h1{font-size:19px}
 .hero.compact p{margin-bottom:0}
 
-/* Banner Backup */
 .backup-banner{
   background:rgba(255, 176, 32, 0.1); border:1px solid var(--warn);
   border-radius:12px; padding:12px; margin-bottom:12px;
@@ -103,7 +102,7 @@ main{padding:16px;max-width:720px;margin:0 auto}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));
   width:0;transition:width .3s ease}
 
-.exname{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.exname{font-size:15.5px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;}
 .sets{margin-top:11px;display:flex;flex-direction:column;gap:6px}
 .set{display:grid;grid-template-columns:26px 1fr 1fr 35px 42px;gap:6px;align-items:center;
   background:#11161e;border:1px solid #1f2833;border-radius:10px;padding:6px 7px;transition:.15s}
@@ -164,14 +163,8 @@ textarea.inp{font-family:inherit;resize:vertical;min-height:40px}
 .tpl-row .del{background:transparent;border:1px solid #3a2630;color:var(--danger);
   border-radius:8px;cursor:pointer;font-size:15px}
 
-/* Historial Expandible */
-details.hist {
-  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
-  margin-bottom:10px; overflow:hidden;
-}
-details.hist summary {
-  padding:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;
-}
+details.hist {background:var(--card); border:1px solid var(--line); border-radius:var(--r); margin-bottom:10px; overflow:hidden;}
+details.hist summary {padding:14px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;}
 details.hist summary::-webkit-details-marker { display:none; }
 details.hist .details-content { padding:0 14px 14px; border-top:1px solid var(--line); background:#11161e; }
 details.hist .ex-item { margin-top:10px; border-bottom:1px dashed var(--line); padding-bottom:10px; }
@@ -221,7 +214,7 @@ details.hist .right .mono{font-size:15px;font-weight:750;color:var(--acc)}
 
 <header class="topbar">
  <button id="installBtn" style="display:none; background:var(--acc2); color:#000; border:none; padding:6px 10px; border-radius:8px; font-weight:bold; font-size:12px; margin-right:10px;">Instalar App</button>
-  <div class="brand">GYM<b>LOG</b> <span>v3.0</span></div>
+  <div class="brand">GYM<b>LOG</b> <span>v3.1</span></div>
   <nav>
     <button data-nav="home">Inicio</button>
     <button data-nav="profile">Perfil</button>
@@ -274,7 +267,20 @@ function imcInfo(v){
   return { label:"Obesidad III", cls:"danger" };
 }
 
-// Agregamos la propiedad "day" (1=Lunes, ..., 0=Domingo). null = cualquier día.
+function getLastExerciseData(exName) {
+  for (let i = state.history.length - 1; i >= 0; i--) {
+    const h = state.history[i];
+    const ex = h.exercises.find(e => e.name.toLowerCase().trim() === exName.toLowerCase().trim());
+    if (ex) {
+      const doneSets = ex.sets.filter(s => s.done);
+      if (doneSets.length > 0) {
+        return { weight: doneSets[0].weight || "", notes: ex.notes || "" };
+      }
+    }
+  }
+  return { weight: "", notes: "" };
+}
+
 const DEFAULT_TEMPLATES = [
   { id:"fullbody", name:"Full Body", day:"1", warmup:"5 min bici fija o elíptica. Movilidad articular general (hombros, caderas, rodillas). 2x15 sentadillas al aire.", cooldown:"Estiramientos suaves de isquios, cuádriceps y pectorales. 5 minutos de respiración diafragmática.", exercises:[
     { name:"Sentadilla",            sets:"4", reps:"8-10",  rest:120, tempo:"3-1-2", rir:"2", type:"reps" },
@@ -282,7 +288,7 @@ const DEFAULT_TEMPLATES = [
     { name:"Remo con barra",        sets:"3", reps:"10-12", rest:90,  tempo:"2-0-1", rir:"1-2", type:"reps" },
     { name:"Press militar",         sets:"3", reps:"10-12", rest:90,  tempo:"2-0-2", rir:"2", type:"reps" },
     { name:"Curl bíceps",           sets:"3", reps:"12",    rest:60,  tempo:"2-0-1", rir:"1", type:"reps" },
-    { name:"Plancha",               sets:"3", reps:"40s",   rest:60,  tempo:"-",     rir:"-", type:"time" }
+    { name:"Plancha",               sets:"3", reps:"40",    rest:60,  tempo:"-",     rir:"-", type:"time" }
   ]},
   { id:"push", name:"Push · Empuje", day:"3", warmup:"Band pull-aparts 2x15. Rotaciones de hombro. Series de aproximación con poco peso.", cooldown:"Estiramiento de pecho en pared y tríceps.", exercises:[
     { name:"Press banca",           sets:"4", reps:"6-8",   rest:150, tempo:"3-1-1", rir:"1-2", type:"reps" },
@@ -319,7 +325,7 @@ const state = {
   timer:     DB.get("ft_timer", { running:false, elapsed:0, startedAt:null }),
   rest:      { endsAt: null, total: 0 },
   focus:     { exIdx: null, setIdx: null, resting: false },
-  showBackupWarning: false
+  holdTimer: { endsAt: null, total: 0 }
 };
 
 const persist = {
@@ -396,10 +402,7 @@ function render(){
 
 function renderHome(){
   const enCurso = state.session;
-  const today = new Date().getDay().toString(); // 0=Domingo
-  const todayName = DAYS[new Date().getDay()];
-  
-  // Verificamos si toca backup (cada 10 sesiones)
+  const today = new Date().getDay().toString();
   const needsBackup = state.history.length > 0 && state.history.length % 10 === 0;
 
   return `
@@ -575,7 +578,10 @@ function renderExercise(ex, i){
   <div class="card">
     <div class="row between">
       <div>
-        <div class="exname">${esc(ex.name)}</div>
+        <div class="exname">
+          ${esc(ex.name)}
+          <button class="btn ghost xs" data-act="editSessionEx" data-ex="${i}" style="padding:2px 6px; font-size:12px; opacity:0.7;">✏️</button>
+        </div>
         <div class="lbl">${ex.sets.length} × ${isTime ? "tiempo" : esc(ex.reps)}${extrasTxt} · desc. ${fmtShort(ex.rest)}</div>
       </div>
       <button class="btn rest" data-act="restGo" data-secs="${ex.rest}">⏱ ${fmtShort(ex.rest)}</button>
@@ -740,11 +746,44 @@ function tick(){
       }
     }
   }
+
+  // Timer de ejecución (Planchas)
+  if (state.holdTimer.endsAt) {
+    const left = state.holdTimer.endsAt - Date.now();
+    if (left <= 0) {
+      beep();
+      state.holdTimer.endsAt = null;
+      // Auto-completar serie
+      const exIdx = state.focus.exIdx;
+      const setIdx = state.focus.setIdx;
+      if (exIdx !== null) {
+        const ex = state.session.exercises[exIdx];
+        ex.sets[setIdx].done = true;
+        persist.session();
+        restStart(ex.rest);
+        if (setIdx + 1 < ex.sets.length) {
+          state.focus = { exIdx, setIdx: setIdx + 1, resting: true };
+          renderFocusContent();
+        } else {
+          closeFocus();
+        }
+      }
+    } else {
+      const clock = $("#holdClock");
+      if (clock) clock.textContent = fmtSecs(Math.ceil(left / 1000));
+      const circle = $("#holdRing");
+      if (circle) {
+        const pct = left / state.holdTimer.total;
+        circle.setAttribute("stroke-dashoffset", 283 - (283 * pct));
+      }
+    }
+  }
 }
 setInterval(tick, 200);
 
 function openFocus(exIdx, setIdx) {
   if (!state.focus.resting) { restStop(); }
+  state.holdTimer = { endsAt: null, total: 0 }; // Reset hold
   state.focus = { exIdx, setIdx, resting: false };
   renderFocusContent();
   $("#focusModal").classList.add("open");
@@ -760,6 +799,7 @@ function renderFocusContent() {
   const isLastSet = setIdx >= ex.sets.length - 1;
   const isResting = state.focus.resting;
   const isTime = ex.type === "time";
+  const isHolding = state.holdTimer.endsAt !== null && !isResting;
 
   let bodyHtml = "";
 
@@ -774,11 +814,22 @@ function renderFocusContent() {
         <div class="focus-timer-label">Pausa</div>
       </div>
     `;
+  } else if (isHolding) {
+    bodyHtml = `
+      <div class="focus-timer-container">
+        <svg class="focus-circle" viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="45"></circle>
+          <circle class="fg" id="holdRing" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="focus-timer-text" id="holdClock">00:00</div>
+        <div class="focus-timer-label">Aguantando...</div>
+      </div>
+    `;
   } else {
     if (isTime) {
       bodyHtml = `
         <div class="focus-icon">⏱️</div>
-        <div class="focus-controls" style="grid-template-columns: 1fr;">
+        <div class="focus-controls" style="grid-template-columns: 1fr; margin-bottom:12px;">
           <div class="focus-control-box">
             <button class="focus-btn-step" data-act="focusStep" data-f="reps" data-dir="-5">−</button>
             <div style="flex:1">
@@ -788,6 +839,7 @@ function renderFocusContent() {
             <button class="focus-btn-step" data-act="focusStep" data-f="reps" data-dir="5">+</button>
           </div>
         </div>
+        <button class="btn acc big" style="padding:16px; font-size:16px; margin-bottom:20px;" data-act="startHold" data-ex="${exIdx}" data-set="${setIdx}">▶ Iniciar (${st.reps || "0"}s)</button>
       `;
     } else {
       bodyHtml = `
@@ -822,6 +874,10 @@ function renderFocusContent() {
   if (isResting) {
     btnText = "Terminar Pausa";
     btnAct = "finishPause";
+  } else if (isHolding) {
+    btnText = "Detener";
+    btnClass = "close-btn";
+    btnAct = "stopHold";
   } else if (isLastSet) {
     btnText = "✓ Cerrar y Finalizar";
     btnClass = "close-btn";
@@ -851,6 +907,10 @@ function renderFocusContent() {
     const left = Math.max(0, state.rest.endsAt - Date.now());
     const clock = $("#focusClock");
     if (clock) clock.textContent = fmtSecs(Math.ceil(left / 1000));
+  } else if (isHolding) {
+    const left = Math.max(0, state.holdTimer.endsAt - Date.now());
+    const clock = $("#holdClock");
+    if (clock) clock.textContent = fmtSecs(Math.ceil(left / 1000));
   }
 }
 
@@ -858,6 +918,7 @@ function closeFocus() {
   $("#focusModal").classList.remove("open");
   $("#focusModal").innerHTML = "";
   state.focus = { exIdx: null, setIdx: null, resting: false };
+  state.holdTimer = { endsAt: null, total: 0 };
   render(); 
 }
 
@@ -1080,12 +1141,18 @@ function generateAIText(limit) {
 
 function startSession(templateId, startTs){
   const tpl = templateId ? state.templates.find(t => t.id === templateId) : null;
+  
   const exercises = tpl ? tpl.exercises.map(e => {
     let numSets = parseInt(e.sets);
     if (isNaN(numSets)) numSets = 3; 
+    
+    // Autocompletar
+    const prev = getLastExerciseData(e.name);
+    
     return {
-      name: e.name, reps: e.reps, rest: e.rest, tempo: e.tempo, rir: e.rir, notes: "", type: e.type || "reps",
-      sets: Array.from({ length: numSets }, () => ({ done:false, weight:"", reps:"" }))
+      name: e.name, reps: e.reps, rest: e.rest, tempo: e.tempo, rir: e.rir, 
+      notes: prev.notes, type: e.type || "reps",
+      sets: Array.from({ length: numSets }, () => ({ done:false, weight: prev.weight, reps:"" }))
     };
   }) : [];
 
@@ -1138,7 +1205,25 @@ document.addEventListener("click", e => {
   if (act === "openFocus") return openFocus(+btn.dataset.ex, +btn.dataset.set);
   if (act === "closeFocus") return closeFocus();
   if (act === "focusStep") return focusStep(btn.dataset.f, parseFloat(btn.dataset.dir));
+  if (act === "editSessionEx") return modalExercise(+btn.dataset.ex);
   
+  if (act === "startHold") {
+    const exIdx = +btn.dataset.ex;
+    const setIdx = +btn.dataset.set;
+    const ex = state.session.exercises[exIdx];
+    const secs = parseFloat(ex.sets[setIdx].reps) || 40;
+    state.holdTimer.endsAt = Date.now() + secs * 1000;
+    state.holdTimer.total = secs * 1000;
+    renderFocusContent();
+    return;
+  }
+
+  if (act === "stopHold") {
+    state.holdTimer.endsAt = null;
+    renderFocusContent();
+    return;
+  }
+
   if (act === "finishPause") {
     state.focus.resting = false;
     renderFocusContent();
@@ -1239,7 +1324,7 @@ document.addEventListener("click", e => {
       name: $("#eName").value.trim() || "Ejercicio", 
       type: $("#eType").value,
       sets: $("#eSets").value.trim() || "3", 
-      reps: $("#eReps").value.trim() || ( $("#eType").value === "time" ? "40s" : "8-12"), 
+      reps: $("#eReps").value.trim() || ( $("#eType").value === "time" ? "40" : "8-12"), 
       rest: Math.max(10, parseInt($("#eRest").value, 10) || 90), 
       tempo: $("#eTempo").value.trim(), 
       rir: $("#eRIR").value.trim() 
